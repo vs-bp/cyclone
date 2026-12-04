@@ -12,23 +12,20 @@
 // cfv = Camera MCU, flight vehicle.
 // cgs = Camera MCU, ground station
 
-#ifdef ENV_FV_MAIN
-    #include <program_mfv.hpp>
+/* ------------------------------- V1 Programs ------------------------------ */
+#ifdef ENV_CYCLONE_V1_FV_MAIN
+    #include <program_v1/program_mfv.hpp>
     void setup() { program_mfv(); }
     void loop() { ESP.restart(); }
 #endif
-#ifdef ENV_GS_MAIN
-    #include <program_mgs.hpp>
+#ifdef ENV_CYCLONE_V1_GS_MAIN
+    #include <program_v1/program_mgs.hpp>
     void setup() { program_mgs(); }
     void loop() { ESP.restart(); }
 #endif
-#ifdef ENV_FV_CAM
-    #include <program_cfv.hpp>
-    void setup() { program_cfv(); }
-    void loop() { ESP.restart(); }
-#endif
-#ifdef ENV_GS_CAM
-    #include <program_cgs.hpp>
+#ifdef ENV_CYCLONE_V1_GS_CAM
+    #include <program_v1/program_cgs.hpp>
     void setup() { program_cgs(); }
     void loop() { ESP.restart(); }
 #endif
+

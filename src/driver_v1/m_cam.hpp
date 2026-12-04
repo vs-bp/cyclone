@@ -5,7 +5,7 @@
 // naming convention and patterns of other interfaces.
 /* -------------------------------------------------------------------------- */
 #pragma once
-#include <driver/m_base.hpp>
+#include <driver_v1/m_base.hpp>
 
 // Tells camera to trigger video recording if in flight mode
 void hwm_cam_trigger() {
