@@ -108,7 +108,8 @@ void program_mgs_loop(ProgramStateGSMain state) {
             case CMD_DISPLAY_MODE_NONE       : { state.flag_display_mode = CMD_DISPLAY_MODE_NONE; hwm_cam_serial_clear(); hwm_cam_serial_print("[MAIN] Display mode set to None."); break; }
             case CMD_DISPLAY_MODE_GPS        : { state.flag_display_mode = CMD_DISPLAY_MODE_GPS; hwm_cam_serial_clear(); hwm_cam_serial_print("[MAIN] Display mode set to GPS."); break; }
             case CMD_DISPLAY_MODE_EULER      : { state.flag_display_mode = CMD_DISPLAY_MODE_EULER; hwm_cam_serial_clear(); hwm_cam_serial_print("[MAIN] Display mode set to Euler."); break; }
-            case CMD_DISPLAY_MODE_ACCEL      : { state.flag_display_mode = CMD_DISPLAY_MODE_ACCEL; hwm_cam_serial_clear(); hwm_cam_serial_print("[MAIN] Display mode set to Accelerometers."); break; }
+            case CMD_DISPLAY_MODE_AB         : { state.flag_display_mode = CMD_DISPLAY_MODE_AB; hwm_cam_serial_clear(); hwm_cam_serial_print("[MAIN] Display mode set to Accelerometers (Body)."); break; }
+            case CMD_DISPLAY_MODE_AE         : { state.flag_display_mode = CMD_DISPLAY_MODE_AE; hwm_cam_serial_clear(); hwm_cam_serial_print("[MAIN] Display mode set to Accelerometers (Earth)."); break; }
             case CMD_DISPLAY_MODE_GYRO       : { state.flag_display_mode = CMD_DISPLAY_MODE_GYRO; hwm_cam_serial_clear(); hwm_cam_serial_print("[MAIN] Display mode set to Gyroscopes."); break; }
             case CMD_DISPLAY_MODE_CONTROLS   : { state.flag_display_mode = CMD_DISPLAY_MODE_CONTROLS; hwm_cam_serial_clear(); hwm_cam_serial_print("[MAIN] Display mode set to Controls."); break;}
             case CMD_DISPLAY_MODE_BARO       : { state.flag_display_mode = CMD_DISPLAY_MODE_BARO; hwm_cam_serial_clear(); hwm_cam_serial_print("[MAIN] Display mode set to Barometric."); break;}
@@ -134,10 +135,11 @@ void program_mgs_loop(ProgramStateGSMain state) {
             case CMD_DISPLAY_MODE_GPS        : { hwm_cam_serial_print("[MAIN] GPS LATLONG SIV ALT " + String(state.rx_lora.latitude) + " " + String(state.rx_lora.longitude) + " " + String(state.rx_lora.siv) + " " + String(state.rx_lora.altitude) + "\n"); break; }
             case CMD_DISPLAY_MODE_BARO       : { hwm_cam_serial_print("[MAIN] BARO CURR RATE " + String(state.rx_wifi.baro_curr) + " " + String(state.rx_wifi.baro_rate) + "\n"); break; }
             case CMD_DISPLAY_MODE_EULER      : { hwm_cam_serial_print("[MAIN] EUL RPY " + String(state.rx_wifi.eul_curr.x) + " " + String(state.rx_wifi.eul_curr.y) + " " + String(state.rx_wifi.eul_curr.z) + "\n"); break; }
-            case CMD_DISPLAY_MODE_ACCEL      : { hwm_cam_serial_print("[MAIN] ACCEL XYZ " + String(state.rx_wifi.ab.x) + " " + String(state.rx_wifi.ab.y) + " " + String(state.rx_wifi.ab.z) + "\n"); break; }
+            case CMD_DISPLAY_MODE_AB         : { hwm_cam_serial_print("[MAIN] AB XYZ " + String(state.rx_wifi.ab.x) + " " + String(state.rx_wifi.ab.y) + " " + String(state.rx_wifi.ab.z) + "\n"); break; }
+            case CMD_DISPLAY_MODE_AE         : { hwm_cam_serial_print("[MAIN] AE XYZ " + String(state.rx_wifi.ae.x) + " " + String(state.rx_wifi.ae.y) + " " + String(state.rx_wifi.ae.z) + "\n"); break; }
             case CMD_DISPLAY_MODE_GYRO       : { hwm_cam_serial_print("[MAIN] GYRO XYZ " + String(state.rx_wifi.wb.x) + " " + String(state.rx_wifi.wb.x) + " " + String(state.rx_wifi.wb.z) + "\n"); break; }
             case CMD_DISPLAY_MODE_CONTROLS   : { hwm_cam_serial_print("[MAIN] CTRL " + String(state.rx_wifi.canard_angle) + "\n"); break; }
-            case CMD_DISPLAY_MODE_KALMAN     : { hwm_cam_serial_print("[MAIN] KAMAN XVA " + String(state.rx_wifi.kalman_x1.x) + " " + String(state.rx_wifi.kalman_x1.y) + " " + String(state.rx_wifi.kalman_x1.z) + "\n"); break; }
+            case CMD_DISPLAY_MODE_KALMAN     : { hwm_cam_serial_print("[MAIN] KAMAN XVA " + String(state.rx_wifi.kalman_x1.x) + " " + String(state.rx_wifi.kalman_x1.y) + "\n"); break; }
             case CMD_DISPLAY_MODE_CPL        : { hwm_cam_serial_print("[MAIN] CPL XV " + String(state.rx_wifi.cpl_altitude) + " " + String(state.rx_wifi.cpl_velocity) + "\n"); break; }
             case CMD_DISPLAY_MODE_NET        : { hwm_cam_serial_print("[MAIN] NET WIFI LORA " + String(state.rx_wifi_count) + " " + String(state.rx_lora_count) + "\n"); break; }
             default: { break; }

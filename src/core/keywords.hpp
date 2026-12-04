@@ -19,12 +19,13 @@ const uint8_t CMD_DISPLAY_MODE_NONE        = 0x30;
 const uint8_t CMD_DISPLAY_MODE_GPS         = 0x31;
 const uint8_t CMD_DISPLAY_MODE_BARO        = 0x32;
 const uint8_t CMD_DISPLAY_MODE_EULER       = 0x33;
-const uint8_t CMD_DISPLAY_MODE_ACCEL       = 0x34;
+const uint8_t CMD_DISPLAY_MODE_AB          = 0x34;
 const uint8_t CMD_DISPLAY_MODE_GYRO        = 0x35;
 const uint8_t CMD_DISPLAY_MODE_CONTROLS    = 0x36;
 const uint8_t CMD_DISPLAY_MODE_KALMAN      = 0x37;
 const uint8_t CMD_DISPLAY_MODE_CPL         = 0x38;
 const uint8_t CMD_DISPLAY_MODE_NET         = 0x39;
+const uint8_t CMD_DISPLAY_MODE_AE          = 0x40;
 // WiFi UDP transmission commands.
 const uint8_t CMD_WIFI_DATA                = 0xA0;
 const uint8_t CMD_WIFI_LOG                 = 0xA1;

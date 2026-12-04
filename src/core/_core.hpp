@@ -18,3 +18,4 @@
 #include <core/constants.hpp>
 #include <core/keywords.hpp>
 #include <core/packing.hpp>
+#include <core/models.hpp>

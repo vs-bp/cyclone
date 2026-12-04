@@ -40,11 +40,9 @@ struct ProgramStateFVMain {
 
     // Kalman filter estimate.
     // State vector: (Xe, Ve, Ae) all on vertical axis in earth space.
-    const mat3 kalman_q = mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, 1.0));
-    const mat3 kalman_r = mat3(vec3(1.0, 0.0, 0.0), vec3(0.0, 1.0, 0.0), vec3(0.0, 0.0, 1.0));
-    vec3 kalman_z1 = vec3(0.0);
-    vec3 kalman_x1 = vec3(0.0);
-    mat3 kalman_p1 = mat3(1.0);
+    lkf2 kx = lkf2(320.0f, hwm_config_baro.rate_seconds, mat2(vec2(4.0, -128.0), vec2(-128.0, 8192.0)), vec2(0.0));
+    // lkf2 ky = lkf2(320.0f, hwm_config_gps.rate_seconds, mat2(vec2(4.0, -128.0), vec2(-128.0, 8192.0)), vec2(0.0));
+    // lkf2 kz = lkf2(320.0f, hwm_config_gps.rate_seconds, mat2(vec2(4.0, -128.0), vec2(-128.0, 8192.0)), vec2(0.0));
 
     // GPS variables.
     float latitude = 0.0f;                   // degrees.
@@ -52,6 +50,8 @@ struct ProgramStateFVMain {
     uint8_t siv = 0;                         // unitless.
 
     // Control deflections.
+    const float ctr_p_gain = 300.0;
+    const float ctr_d_gain = 150.0;
     float canard_angle = 0.0f;               // degrees.
 };
 
@@ -220,22 +220,30 @@ void program_mfv_loop(ProgramStateFVMain& state, bool debug) {
             state.cpl_altitude = state.cpl_altitude_factor*(state.cpl_altitude + state.cpl_velocity * hwm_config_baro.rate_seconds) + (1.0f - state.cpl_altitude_factor)*state.baro_curr;
 
             // Kalman filter estimate.
-            float rate_kalman = hwm_config_baro.rate_seconds;
-            mat3 A = mat3(
-                vec3(1.0, rate_kalman, 0.0), 
-                vec3(0.0, 1.0, rate_kalman), 
-                vec3(0.0, 0.0, 1.0)
-            );
-            vec3 B = vec3(0.0);
-            vec3 x1m = A*state.kalman_x1 + B;
-            mat3 p1m = A*A*state.kalman_p1 + state.kalman_q;
-            mat3 k1 = p1m * (state.kalman_p1 + state.kalman_r).inverse();
-            vec3 z1 = vec3(state.baro_curr, state.baro_rate, state.ae.x);
-            state.kalman_x1 = (mat3(1.0) - k1)*x1m + k1*z1;
-            state.kalman_p1 = (mat3(1.0) - k1)*p1m;
+            state.kx.update(state.ae.x, state.baro_rate, state.baro_curr);
 
-            // Controls (from complementary estimate)
+            // Use kalman filter estimate of current altitude to get air properties,
+            // then use this to get mach number which is used for controls.
+            AirProperties air = troposphere_air_properties(state.ae.x);
+            float mach = state.kx.x1.y / air.speed_of_sound;
+
+            // Estimating a value Mfac_full such that Mfac * angle = Control Moment at full atmospheric pressure.
+            // Estimate then converted to Mfac at current pressureby assuming that half pressure produces half force (proportional relationship)
             // TODO.
+            float c1 = 0.0;
+            float c2 = 0.0;
+            float mfac_full = c1*mach + c2*mach*mach;
+            float mfac = mfac_full / (air.pressure / 101325.0f);
+
+            // Control algorithm determines canard angle using mfac.
+            // TODO Ixx.
+            const float ixx = 1.0;
+            float control_desired_a = (state.ctr_p_gain * -state.eul_curr.x) + (state.ctr_d_gain * -state.eul_rate.x);
+            float control_desired_m = control_desired_a / ixx;
+            state.canard_angle = control_desired_m / mfac;
+
+            // TODO servo write. 
+
 
             // Full state logged to PSRAM at GNC intervals when we're interested in the data. (Burn and coast phase of armed state)
             // Full state also logged over WiFi when in debug mode.

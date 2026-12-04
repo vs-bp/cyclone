@@ -167,29 +167,3 @@ struct mat3 {
   }
   mat3 inverse() const { return adjoint() * (1.0f / determinant()); }
 };
-
-// -====================- Filtering -====================-
-// 2D Liner model kalman filter.
-struct lkf2 {
-  const mat2 I = mat2(vec2(1.0, 0.0), vec2(0.0, 1.0));
-
-  vec2 x1;
-  mat2 p1;
-
-  mat2 q;
-  mat2 r;
-
-  lkf2(const mat2 _q, const mat2 _r, const vec2 _x1) {
-    x1 = _x1;
-    p1 = I;
-    q = _q;
-    r = _r;
-  }
-  void update(mat2 A, vec2 B, vec2 z1) {
-    vec2 x1m = A*x1 + B;
-    mat2 p1m = A*A*p1 + q;
-    mat2 k1 = p1m * (p1 + r).inverse();
-    x1 = (I-k1)*x1m + k1*z1;
-    p1 = (I-k1)*p1m;
-  }
-};
